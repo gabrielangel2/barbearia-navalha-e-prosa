@@ -38,14 +38,6 @@ tem um botão que abre o WhatsApp com a mensagem de agendamento já escrita.
 - **`encodeURIComponent`:** a mensagem do WhatsApp vai codificada na URL, então acentos e o `+` de "Corte + barba" chegam certos.
 - **Acessibilidade:** `aria-expanded` no menu, link "pular para o conteúdo", foco visível e `title` no mapa.
 
-## Como rodar localmente
-
-1. Clone o repositório: `git clone https://github.com/gabrielangel2/barbearia-navalha-e-prosa.git`
-2. Abra o `index.html` no navegador (ou use a extensão Live Server do VS Code).
-
-## Testes
-
-Com o Node instalado: `node js/main.test.js`
 
 ## Observações
 
@@ -55,4 +47,4 @@ Imagens: fotos de [Nathon Oski](https://unsplash.com/photos/EW_rqoSdDes) (topo) 
 
 ## Autor
 
-Gabriel Ribeiro · [LinkedIn] · [GitHub](https://github.com/gabrielangel2)
+Gabriel Ribeiro · [**LinkedIn**] (https://www.linkedin.com/in/gabriel-angel-a57105211/)· [GitHub](https://github.com/gabrielangel2)
