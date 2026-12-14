@@ -1,0 +1,381 @@
+/* =========================================================
+   Navalha & Prosa Barbearia — style.css
+   ESTRATÉGIA: MOBILE-FIRST.
+   Tudo que está fora de @media é o layout do CELULAR.
+   No fim do arquivo, @media (min-width: 768px) acrescenta
+   o que muda em telas maiores. Assim o celular baixa só o
+   CSS básico e o desktop "ganha" colunas extras.
+   ========================================================= */
+
+/* ---------- 1. VARIÁVEIS (custom properties) ----------
+   Definidas em :root valem para a página toda.
+   Se o cliente quiser trocar o dourado, muda em UM lugar. */
+:root {
+  --cor-carvao: #1C1C1C;
+  --cor-dourado: #C9A227;
+  --cor-creme: #F5EFE6;
+  --cor-texto: #4A4A4A;
+  --cor-branca: #FFFFFF;
+  --cor-whatsapp: #25D366;
+
+  --fonte-titulo: 'Oswald', 'Arial Narrow', sans-serif;
+  --fonte-texto: 'Inter', system-ui, sans-serif;
+
+  --altura-header: 64px;
+  --raio: 8px;
+  --sombra: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- 2. RESET BÁSICO ---------- */
+/* box-sizing: border-box faz padding e borda ficarem DENTRO da largura.
+   Sem isso, width: 100% + padding estoura a tela. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* Rolagem suave ao clicar em #ancoras do menu — sem uma linha de JS. */
+  scroll-behavior: smooth;
+}
+
+/* Quem configurou o sistema para "reduzir movimento" não recebe animação. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+body {
+  font-family: var(--fonte-texto);
+  color: var(--cor-texto);
+  background: var(--cor-branca);
+  line-height: 1.6;
+}
+
+img, iframe { max-width: 100%; display: block; }
+ul { list-style: none; }
+a { color: inherit; }
+
+/* ---------- 3. UTILITÁRIOS ---------- */
+.container {
+  width: 100%;
+  max-width: 1100px;   /* o conteúdo não fica gigante em monitor largo */
+  margin: 0 auto;      /* centraliza */
+  padding: 0 20px;
+}
+
+.pular-conteudo {
+  position: absolute;
+  left: -9999px;       /* fora da tela até receber foco */
+}
+.pular-conteudo:focus {
+  left: 16px; top: 16px; z-index: 100;
+  background: var(--cor-dourado); color: var(--cor-carvao); padding: 8px 12px;
+}
+
+/* Contorno visível ao navegar com teclado (acessibilidade). */
+:focus-visible { outline: 3px solid var(--cor-dourado); outline-offset: 3px; }
+
+/* ---------- 4. BOTÕES ----------
+   Nomes no padrão BEM: bloco "botao", modificador "--dourado".
+   Isso evita conflito de classes e deixa o CSS legível. */
+.botao {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: var(--raio);
+  font-family: var(--fonte-titulo);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s, background-color 0.15s;
+}
+.botao:hover { transform: translateY(-2px); }
+
+.botao--dourado { background: var(--cor-dourado); color: var(--cor-carvao); }
+.botao--dourado:hover { background: #dbb43a; }
+
+.botao--contorno { border-color: var(--cor-creme); color: var(--cor-creme); }
+.botao--contorno:hover { background: rgba(245, 239, 230, 0.1); }
+
+/* ---------- 5. HEADER E MENU (versão celular) ---------- */
+.cabecalho {
+  position: fixed;     /* fica grudado no topo enquanto rola */
+  top: 0; left: 0; right: 0;
+  height: var(--altura-header);
+  background: var(--cor-carvao);
+  z-index: 50;         /* acima do conteúdo */
+}
+
+.cabecalho__interno {
+  height: 100%;
+  display: flex;                    /* logo à esquerda, botão à direita */
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--cor-creme);
+  text-decoration: none;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 1px;
+}
+.logo__icone {
+  width: 26px; height: 26px;
+  fill: none; stroke: var(--cor-dourado); stroke-width: 2; stroke-linecap: round;
+}
+
+/* Hambúrguer: 3 barras feitas com <span>. */
+.menu-botao {
+  display: flex; flex-direction: column; gap: 5px;
+  background: none; border: 0; padding: 8px; cursor: pointer;
+}
+.menu-botao__barra {
+  width: 26px; height: 3px; background: var(--cor-creme); border-radius: 2px;
+  transition: transform 0.25s, opacity 0.25s;
+}
+/* Quando aberto, as barras viram um "X". O seletor lê o atributo que o JS troca. */
+.menu-botao[aria-expanded="true"] .menu-botao__barra:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.menu-botao[aria-expanded="true"] .menu-botao__barra:nth-child(2) { opacity: 0; }
+.menu-botao[aria-expanded="true"] .menu-botao__barra:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* No celular o menu é um painel que desce abaixo do header. Fechado = escondido. */
+.menu {
+  position: absolute;
+  top: var(--altura-header); left: 0; right: 0;
+  background: var(--cor-carvao);
+  display: none;
+}
+/* A classe .menu--aberto é adicionada/removida pelo JS. */
+.menu.menu--aberto { display: block; }
+
+.menu__lista { padding: 8px 20px 20px; }
+.menu__lista a:not(.botao) {
+  display: block;
+  padding: 12px 0;
+  color: var(--cor-creme);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(245, 239, 230, 0.1);
+}
+.menu__lista a:not(.botao):hover { color: var(--cor-dourado); }
+.menu__lista .botao { width: 100%; margin-top: 16px; }
+
+/* ---------- 6. HERO ---------- */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;  /* svh ignora a barra do navegador no celular; a linha de cima é o fallback */
+  display: flex; align-items: center;
+  padding-top: var(--altura-header);
+  color: var(--cor-creme);
+  /* Camada escura POR CIMA da foto para o texto ficar legível.
+     Se hero.jpg não carregar, o gradiente sozinho ainda funciona. */
+  background:
+    linear-gradient(rgba(28, 28, 28, 0.78), rgba(28, 28, 28, 0.92)),
+    url('../assets/img/hero.jpg') center / cover no-repeat,
+    var(--cor-carvao);
+}
+.hero__titulo {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  /* clamp(mínimo, ideal, máximo): fonte fluida que cresce com a tela sem media query. */
+  font-size: clamp(2.2rem, 8vw, 4.2rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  max-width: 14ch;     /* ch = largura de um caractere; limita o tamanho da linha */
+}
+.hero__subtitulo {
+  margin: 20px 0 32px;
+  font-size: 1.1rem;
+  max-width: 48ch;
+  opacity: 0.9;
+}
+.hero__botoes { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- 7. SEÇÕES (padrão comum) ---------- */
+.secao { padding: 72px 0; }
+/* scroll-margin-top compensa o header fixo: sem isso, o título da seção
+   ficaria escondido atrás do header ao clicar no menu. */
+section[id] { scroll-margin-top: var(--altura-header); }
+
+.secao--creme { background: var(--cor-creme); }
+.secao--escura { background: var(--cor-carvao); color: var(--cor-creme); }
+
+.secao__titulo {
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  color: var(--cor-carvao);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+/* Tracinho dourado embaixo do título, criado com pseudo-elemento (sem HTML extra). */
+.secao__titulo::after {
+  content: '';
+  display: block;
+  width: 56px; height: 4px;
+  margin-top: 8px;
+  background: var(--cor-dourado);
+}
+.secao--escura .secao__titulo { color: var(--cor-creme); }
+.secao__intro { margin-bottom: 32px; }
+
+/* ---------- 8. SOBRE ---------- */
+.sobre { display: grid; gap: 40px; }
+.sobre__foto { width: 100%; height: auto; margin-top: 24px; border-radius: var(--raio); }
+
+.destaques { display: grid; gap: 16px; }
+.destaque {
+  background: var(--cor-branca);
+  padding: 24px;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+}
+.destaque__icone {
+  width: 36px; height: 36px; margin-bottom: 8px;
+  fill: none; stroke: var(--cor-dourado); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.destaque h3 { font-family: var(--fonte-titulo); color: var(--cor-carvao); font-weight: 500; }
+
+/* ---------- 9. CARDS DE SERVIÇO (criados pelo JS) ---------- */
+/* Grid com auto-fit + minmax: o navegador decide quantas colunas cabem.
+   1 coluna no celular, 2 no tablet, 3 no desktop — sem media query. */
+.servicos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+.servico {
+  display: flex; flex-direction: column;
+  padding: 24px;
+  border: 1px solid #e6e0d6;
+  border-radius: var(--raio);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.servico:hover { border-color: var(--cor-dourado); box-shadow: var(--sombra); }
+.servico--destaque { border: 2px solid var(--cor-dourado); }
+
+.servico__selo {
+  align-self: flex-start;
+  font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+  background: var(--cor-dourado); color: var(--cor-carvao);
+  padding: 2px 8px; border-radius: 4px; margin-bottom: 8px;
+}
+.servico__nome { font-family: var(--fonte-titulo); font-weight: 500; font-size: 1.3rem; color: var(--cor-carvao); }
+.servico__descricao { margin: 6px 0 16px; flex-grow: 1; } /* empurra preço e botão para baixo */
+.servico__rodape {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.servico__preco { font-family: var(--fonte-titulo); font-size: 1.6rem; color: var(--cor-carvao); line-height: 1; }
+.servico__duracao { display: block; font-size: 0.85rem; }
+.servico .botao { padding: 10px 16px; }
+
+/* ---------- 10. DEPOIMENTOS ---------- */
+.aviso { font-size: 0.85rem; opacity: 0.7; margin-bottom: 32px; }
+.depoimentos { display: grid; gap: 20px; }
+.depoimento {
+  background: rgba(245, 239, 230, 0.05);
+  border-left: 4px solid var(--cor-dourado);
+  padding: 24px;
+  border-radius: 0 var(--raio) var(--raio) 0;
+}
+.depoimento blockquote { font-size: 1.05rem; margin-bottom: 12px; }
+.depoimento figcaption { font-size: 0.9rem; opacity: 0.8; }
+.depoimento cite { font-style: normal; font-weight: 600; color: var(--cor-dourado); }
+
+/* ---------- 11. CONTATO E MAPA ---------- */
+.contato { display: grid; gap: 32px; }
+.contato address { font-style: normal; margin-bottom: 20px; }
+.contato address p { margin-bottom: 6px; }
+.contato h3 { font-family: var(--fonte-titulo); color: var(--cor-carvao); font-weight: 500; margin-bottom: 8px; }
+
+.status { font-weight: 600; color: #9B2C2C; }
+.status--aberto { color: #1B6B3A; }
+
+.horarios { margin-bottom: 24px; }
+.horarios li {
+  display: flex; justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px dashed #d8cfbf;
+}
+
+.contato__mapa {
+  min-height: 300px;
+  border-radius: var(--raio);
+  overflow: hidden;            /* corta o iframe nas bordas arredondadas */
+  background: #e6e0d6;         /* aparece enquanto o mapa carrega */
+}
+.contato__mapa iframe { width: 100%; height: 100%; min-height: 300px; border: 0; }
+
+/* ---------- 12. RODAPÉ ---------- */
+.rodape {
+  background: var(--cor-carvao);
+  color: rgba(245, 239, 230, 0.7);
+  text-align: center;
+  font-size: 0.85rem;
+  padding: 24px 0 96px;  /* espaço extra embaixo para o botão flutuante não cobrir o texto */
+}
+
+/* ---------- 13. BOTÃO FLUTUANTE DO WHATSAPP ---------- */
+.whats-flutuante {
+  position: fixed;       /* preso à janela, não à página */
+  right: 20px; bottom: 20px;
+  width: 58px; height: 58px;
+  border-radius: 50%;
+  background: var(--cor-whatsapp);
+  display: grid; place-items: center;  /* centraliza o ícone */
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  z-index: 40;
+  transition: transform 0.2s;
+}
+.whats-flutuante:hover { transform: scale(1.08); }
+.whats-flutuante svg {
+  width: 30px; height: 30px;
+  fill: none; stroke: var(--cor-branca); stroke-width: 1.8; stroke-linejoin: round;
+}
+
+/* =========================================================
+   14. TELAS MAIORES (tablet e desktop) — a partir de 768px
+   Aqui só entra o que MUDA em relação ao celular.
+   ========================================================= */
+@media (min-width: 768px) {
+  /* Hambúrguer some, menu vira uma linha horizontal sempre visível. */
+  .menu-botao { display: none; }
+
+  .menu {
+    position: static;
+    display: block;
+    background: none;
+  }
+  .menu__lista {
+    display: flex; align-items: center; gap: 24px;
+    padding: 0;
+  }
+  .menu__lista a:not(.botao) { border: 0; padding: 0; font-size: 0.95rem; }
+  .menu__lista .botao { width: auto; margin-top: 0; padding: 8px 16px; }
+
+  .secao { padding: 96px 0; }
+
+  /* Sobre: texto à esquerda, destaques à direita. */
+  .sobre { grid-template-columns: 1.2fr 1fr; align-items: center; }
+
+  .depoimentos { grid-template-columns: repeat(3, 1fr); }
+
+  /* Contato: informações e mapa lado a lado. */
+  .contato { grid-template-columns: 1fr 1fr; align-items: stretch; }
+
+  .rodape { padding-bottom: 24px; }
+}
+
+/* Entre 768px e ~900px o menu completo não cabe ao lado do logo:
+   escondemos o botão do menu (o hero e o botão flutuante já agendam). */
+@media (min-width: 768px) and (max-width: 919px) {
+  .menu__lista .botao { display: none; }
+}

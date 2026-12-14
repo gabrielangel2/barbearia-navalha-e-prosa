@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<!--
+  ESTRUTURA GERAL
+  - lang="pt-BR": diz ao navegador e ao leitor de tela qual é o idioma (acessibilidade e SEO).
+  - O HTML só cuida do CONTEÚDO e da ESTRUTURA. Aparência fica no css/style.css
+    e comportamento no js/main.js. Isso é "separação de responsabilidades".
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Sem esta linha o celular "finge" ser uma tela de 980px e o site fica minúsculo.
+       Ela é o que faz as media queries funcionarem no celular. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navalha &amp; Prosa Barbearia | Betim/MG</title>
+  <!-- Descrição que aparece no resultado do Google -->
+  <meta name="description" content="Barbearia de bairro em Betim com hora marcada pelo WhatsApp, barba com toalha quente e café por conta da casa. Projeto de portfólio com negócio fictício.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <!-- Google Fonts: preconnect abre a conexão antes, para a fonte carregar mais rápido.
+       display=swap mostra o texto com fonte do sistema enquanto a Oswald/Inter não chega. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Link escondido que aparece ao apertar Tab: deixa quem usa teclado pular o menu. -->
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===================== HEADER / MENU ===================== -->
+  <header class="cabecalho">
+    <div class="container cabecalho__interno">
+      <a href="#inicio" class="logo" aria-label="Navalha e Prosa, voltar ao início">
+        <!-- Ícone de tesoura em SVG inline: não depende de biblioteca externa (Font Awesome). -->
+        <svg class="logo__icone" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>
+          <path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/>
+        </svg>
+        <span>NAVALHA &amp; PROSA</span>
+      </a>
+
+      <!-- Botão hambúrguer: só aparece no celular (o CSS esconde no desktop).
+           aria-expanded diz ao leitor de tela se o menu está aberto; o JS troca esse valor.
+           aria-controls aponta para o id do menu que ele abre. -->
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu">
+        <span class="menu-botao__barra"></span>
+        <span class="menu-botao__barra"></span>
+        <span class="menu-botao__barra"></span>
+      </button>
+
+      <nav id="menu-principal" class="menu" aria-label="Menu principal">
+        <ul class="menu__lista">
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <!-- data-whatsapp guarda a mensagem; o JS monta o link wa.me com ela. -->
+          <li><a class="botao botao--dourado" data-whatsapp="Olá! Quero agendar um horário." href="#contato" target="_blank" rel="noopener">Agendar pelo WhatsApp</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- <main> marca o conteúdo principal; deve existir só um por página. -->
+  <main id="conteudo">
+
+    <!-- ===================== HERO ===================== -->
+    <section id="inicio" class="hero">
+      <div class="container hero__interno">
+        <h1 class="hero__titulo">Corte bem feito e uma boa prosa.</h1>
+        <p class="hero__subtitulo">Barbearia de bairro em Betim, com atendimento sem pressa, café passado na hora e horário marcado pelo WhatsApp.</p>
+        <div class="hero__botoes">
+          <a class="botao botao--dourado" data-whatsapp="Olá! Quero agendar um horário." href="#contato" target="_blank" rel="noopener">Agendar horário</a>
+          <a class="botao botao--contorno" href="#servicos">Ver serviços</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SOBRE ===================== -->
+    <section id="sobre" class="secao secao--creme">
+      <div class="container sobre">
+        <div class="sobre__texto">
+          <h2 class="secao__titulo">Do jeito mineiro de cuidar</h2>
+          <p>A Navalha &amp; Prosa nasceu da ideia de que cortar o cabelo pode ser o melhor momento da semana. Aqui o atendimento é com hora marcada, o café está sempre pronto e cada cliente sai do jeito que pediu. Trabalhamos com corte na tesoura e na máquina, barba com toalha quente e acabamento na navalha.</p>
+          <!-- width e height reservam o espaço da foto antes de ela carregar, e a página não "pula". -->
+          <img class="sobre__foto" src="assets/img/sobre.jpg" width="1200" height="800" loading="lazy" alt="Barbeiro fazendo o acabamento de um corte com a máquina">
+        </div>
+
+        <ul class="destaques">
+          <li class="destaque">
+            <svg class="destaque__icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <h3>Hora marcada</h3>
+            <p>Sem fila e sem espera.</p>
+          </li>
+          <li class="destaque">
+            <svg class="destaque__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8c0-2 2-2 2-4M10 8c0-2 2-2 2-4M15 8c0-2 2-2 2-4"/><rect x="3" y="11" width="18" height="9" rx="2"/></svg>
+            <h3>Toalha quente</h3>
+            <p>Barba feita com cuidado.</p>
+          </li>
+          <li class="destaque">
+            <svg class="destaque__icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1a2 2 0 0 1 0 4h-1"/><path d="M8 3v3M12 3v3"/></svg>
+            <h3>Ambiente climatizado</h3>
+            <p>Wi-fi e café por conta da casa.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== SERVIÇOS ===================== -->
+    <section id="servicos" class="secao">
+      <div class="container">
+        <h2 class="secao__titulo">Serviços e preços</h2>
+        <p class="secao__intro">Escolha o serviço e toque em <strong>Agendar</strong>: o WhatsApp abre com a mensagem pronta.</p>
+
+        <!-- Lista VAZIA de propósito: o main.js preenche a partir de um array.
+             Se o JS falhar, o <noscript> mostra um aviso. -->
+        <ul id="lista-servicos" class="servicos"></ul>
+        <noscript><p>Ative o JavaScript para ver a lista de serviços, ou chame no WhatsApp (00) 00000-0000.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ===================== DEPOIMENTOS ===================== -->
+    <section id="depoimentos" class="secao secao--escura">
+      <div class="container">
+        <h2 class="secao__titulo">Quem senta na cadeira volta</h2>
+        <p class="aviso">Depoimentos fictícios, criados para este projeto.</p>
+
+        <!-- <blockquote> é a tag semântica para citação; <cite> marca o autor. -->
+        <div class="depoimentos">
+          <figure class="depoimento">
+            <blockquote>“Fui pela primeira vez no sábado e já marquei o próximo. Corte caprichado e o café é bom demais.”</blockquote>
+            <figcaption><cite>Rafael M.</cite>, cliente fictício</figcaption>
+          </figure>
+          <figure class="depoimento">
+            <blockquote>“Levo meu filho desde os 6 anos. Ele sai feliz e eu saio com a barba feita.”</blockquote>
+            <figcaption><cite>Carlos A.</cite>, cliente fictício</figcaption>
+          </figure>
+          <figure class="depoimento">
+            <blockquote>“Agendar pelo WhatsApp é muito prático. Cheguei, sentei e fui atendido na hora.”</blockquote>
+            <figcaption><cite>Lucas P.</cite>, cliente fictício</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTATO + MAPA ===================== -->
+    <section id="contato" class="secao secao--creme">
+      <div class="container contato">
+        <div class="contato__info">
+          <h2 class="secao__titulo">Vem tomar um café com a gente</h2>
+          <!-- <address> é a tag semântica para dados de contato. -->
+          <address>
+            <p><strong>Endereço:</strong> Rua Fictícia, 123, Centro, Betim/MG <small>(endereço fictício)</small></p>
+            <p><strong>WhatsApp:</strong> (00) 00000-0000 <small>(número fictício)</small></p>
+          </address>
+          <h3>Horário</h3>
+          <!-- Começa escondido (hidden): o JS calcula o status e mostra. Sem JS, fica só a tabela. -->
+          <p id="status-horario" class="status" hidden></p>
+          <!-- O JS lê os data-*. Ao mudar um horário, mude o texto e os data-* da mesma linha. -->
+          <ul class="horarios">
+            <li data-dias="Tue Wed Thu Fri" data-abre="9" data-fecha="20"><span>Terça a sexta</span><span>9h às 20h</span></li>
+            <li data-dias="Sat" data-abre="8" data-fecha="17"><span>Sábado</span><span>8h às 17h</span></li>
+            <li><span>Domingo e segunda</span><span>Fechado</span></li>
+          </ul>
+          <a class="botao botao--dourado" data-whatsapp="Olá! Quero agendar um horário." href="#contato" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+        </div>
+
+        <!-- Mapa: iframe do Google Maps mostrando só a cidade (o endereço é fictício).
+             loading="lazy" só carrega o mapa quando o usuário rola até ele.
+             title é obrigatório para acessibilidade em iframes. -->
+        <div class="contato__mapa">
+          <iframe
+            title="Mapa da cidade de Betim, Minas Gerais"
+            src="https://maps.google.com/maps?q=Betim%2C%20MG&z=13&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer class="rodape">
+    <div class="container">
+      <!-- O <span id="ano"> é preenchido pelo JS com o ano atual. -->
+      <p>© <span id="ano">2026</span> Navalha &amp; Prosa Barbearia · Projeto de portfólio com negócio fictício · Feito por Gabriel Ribeiro</p>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante do WhatsApp (canto inferior direito, position: fixed no CSS). -->
+  <a class="whats-flutuante" data-whatsapp="Olá! Vim pelo site e quero agendar um horário." href="#contato" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.65-4.8A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z"/></svg>
+  </a>
+
+  <!-- O script vai no fim do body (ou com defer) para o HTML já existir quando o JS rodar.
+       Com defer, o navegador baixa o JS em paralelo e só executa depois de montar a página. -->
+  <script src="js/main.js" defer></script>
+</body>
+</html>
