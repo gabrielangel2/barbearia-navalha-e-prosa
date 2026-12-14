@@ -47,4 +47,4 @@ Imagens: fotos de [Nathon Oski](https://unsplash.com/photos/EW_rqoSdDes) (topo) 
 
 ## Autor
 
-Gabriel Ribeiro · [**LinkedIn**] (https://www.linkedin.com/in/gabriel-angel-a57105211/)· [GitHub](https://github.com/gabrielangel2)
+Gabriel Ribeiro · [**LinkedIn**](https://www.linkedin.com/in/gabriel-angel-a57105211/)· [GitHub](https://github.com/gabrielangel2)
